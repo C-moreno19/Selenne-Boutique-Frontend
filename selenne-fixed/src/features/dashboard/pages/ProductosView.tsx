@@ -1202,12 +1202,18 @@ export const ProductosView: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Galería sin color específico: solo aplica a productos sin colores (ej. accesorios con Talla Única) */}
-                  {form.coloresSeleccionados.length === 0 && (
+                  {/* Galería general: fotos del producto que no dependen de un color. Siempre
+                      disponible — si el producto tiene colores, estas se usan como fotos
+                      principales/de respaldo antes de que el cliente elija un color. */}
+                  {(
                     <div className="bg-white dark:bg-[#1e1530] rounded-none border border-[#E7E0DA] dark:border-[#3A2E4D] shadow-sm overflow-hidden">
                       <div className="bg-gradient-to-r from-[#0A0A0A] via-[#3B0A45] to-[#5C2A52] px-6 py-4">
-                        <h3 style={{ fontFamily: '"Playfair Display", Georgia, serif' }} className="font-semibold text-white text-base flex items-center gap-2"><ImageIcon className="w-4 h-4 text-[#C9A8C3]" />Galería de fotos</h3>
-                        <p style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }} className="text-xs text-gray-400 dark:text-[#b9aedd] mt-1">Este producto no tiene colores, así que estas son todas sus fotos de la galería</p>
+                        <h3 style={{ fontFamily: '"Playfair Display", Georgia, serif' }} className="font-semibold text-white text-base flex items-center gap-2"><ImageIcon className="w-4 h-4 text-[#C9A8C3]" />Galería general</h3>
+                        <p style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }} className="text-xs text-gray-400 dark:text-[#b9aedd] mt-1">
+                          {form.coloresSeleccionados.length === 0
+                            ? 'Este producto no tiene colores, así que estas son todas sus fotos.'
+                            : 'Fotos adicionales que se muestran antes de que el cliente elija un color.'}
+                        </p>
                       </div>
                       <div className="p-6">
                         <div className="flex flex-wrap gap-3">
@@ -1240,14 +1246,6 @@ export const ProductosView: React.FC = () => {
                     </div>
                   )}
 
-                  {form.imagenesAdicionales.length > 0 && form.coloresSeleccionados.length > 0 && (
-                    <div className="flex items-start gap-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 rounded-none p-4">
-                      <ImageIcon className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-                      <p style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }} className="text-sm text-amber-800 dark:text-amber-300">
-                        Este producto tiene {form.imagenesAdicionales.length} foto{form.imagenesAdicionales.length !== 1 ? 's' : ''} sin color asignado que no se van a mostrar (porque el producto sí tiene colores). Súbelas de nuevo en <strong>"Imágenes por Color"</strong> arriba, en el color que corresponda.
-                      </p>
-                    </div>
-                  )}
                 </div>
               )}
 
