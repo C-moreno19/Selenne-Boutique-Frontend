@@ -243,12 +243,36 @@ export const TiendaCatalogo: React.FC<TiendaCatalogoProps> = ({
                 : 'linear-gradient(135deg, rgba(10,10,10,0.55) 0%, rgba(59,10,69,0.45) 55%, rgba(92,42,82,0.3) 100%)',
             }}
           >
-            <span
-              style={{ fontFamily: '"Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif' }}
-              className={`text-4xl sm:text-6xl tracking-wide uppercase ${categoriaActiva === 'sale' ? 'text-red-600' : 'text-white'}`}
-            >
-              {categoriaActiva}
-            </span>
+            {categoriaActiva === 'sale' ? (
+              <div className="flex flex-col items-center">
+                <span
+                  style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}
+                  className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.4em] text-white/70 mb-2"
+                >
+                  Tiempo limitado
+                </span>
+                <span
+                  style={{ fontFamily: '"Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif' }}
+                  className="text-5xl sm:text-7xl tracking-wide uppercase text-white"
+                >
+                  Sale
+                </span>
+                <div className="h-[2px] w-16 bg-red-600 mt-4" />
+                <span
+                  style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}
+                  className="text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-red-500 mt-3"
+                >
+                  Hasta agotar existencias
+                </span>
+              </div>
+            ) : (
+              <span
+                style={{ fontFamily: '"Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif' }}
+                className="text-4xl sm:text-6xl tracking-wide uppercase text-white"
+              >
+                {categoriaActiva}
+              </span>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -385,11 +409,13 @@ export const TiendaCatalogo: React.FC<TiendaCatalogoProps> = ({
                   />
                   {producto.badge && (
                     <Badge
-                      className={`absolute top-3.5 left-3.5 border-0 backdrop-blur-sm ${
-                        producto.badge === "Sale" ? "bg-red-500/90 hover:bg-red-500/90" : "bg-[#5C2A52]/90 hover:bg-[#5C2A52]/90"
+                      className={`absolute top-3.5 left-3.5 border-0 backdrop-blur-sm font-bold tracking-wide ${
+                        producto.badge === "Sale" ? "bg-red-600/95 hover:bg-red-600/95" : "bg-[#5C2A52]/90 hover:bg-[#5C2A52]/90"
                       }`}
                     >
-                      {producto.badge}
+                      {producto.badge === "Sale" && producto.precioOriginal
+                        ? `-${Math.round((1 - producto.precio / producto.precioOriginal) * 100)}%`
+                        : producto.badge}
                     </Badge>
                   )}
                   <button

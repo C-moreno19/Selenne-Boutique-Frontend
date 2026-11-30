@@ -18,7 +18,9 @@ export const useProductosCombinados = (): Producto[] => {
         if (cat === 'accesorios') categoria = 'accesorios';
         else if (cat === 'hombre') categoria = 'hombre';
         else if (cat === 'sale') categoria = 'sale';
-        if (p.isSale || (p.precioOriginal && p.precioOriginal > p.precio)) categoria = 'sale';
+        // Un producto en oferta NO pierde su categoría real (Hombre/Mujer/
+        // Accesorios): sigue apareciendo ahí y además en Sale — la pestaña
+        // Sale ya filtra por precioOriginal, no por esta categoría.
 
         const imagenes = Array.isArray(p.imagenes) && p.imagenes.length > 0
           ? p.imagenes : (p.imagen ? [p.imagen] : []);
