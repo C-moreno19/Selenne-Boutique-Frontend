@@ -72,7 +72,7 @@ export function StoreFooter({ onCategoriaChange }: StoreFooterProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10" style={{ fontFamily: PLAYFAIR }}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10" style={{ fontFamily: PLAYFAIR }}>
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Logo className="h-9 w-9 flex-shrink-0" />
@@ -131,16 +131,6 @@ export function StoreFooter({ onCategoriaChange }: StoreFooterProps) {
                 <button onClick={() => setLegalAbierto("devoluciones")} className="hover:text-[#C9A8C3] transition-colors">
                   Cambios y devoluciones
                 </button>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="mb-5 text-lg font-semibold uppercase tracking-wide text-[#C9A8C3]">Síguenos</p>
-            <ul className="space-y-3 text-base text-gray-300">
-              <li>
-                <a href="https://www.instagram.com/selenne_boutique_?igsh=MWJtaXR0Zm85MW13ZQ==" target="_blank" rel="noopener noreferrer" className="hover:text-[#C9A8C3] transition-colors">
-                  Instagram
-                </a>
               </li>
             </ul>
           </div>

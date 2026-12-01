@@ -363,7 +363,7 @@ export const UsuariosView: React.FC = () => {
       { wch: 30 }, { wch: 35 }, { wch: 15 }, { wch: 18 },
       { wch: 20 }, { wch: 12 }, { wch: 18 }, { wch: 18 },
     ];
-    XLSX.writeFile(wb, `usuarios_selenne_${new Date().toISOString().slice(0,10)}.xlsx`);
+    XLSX.writeFile(wb, `usuarios_district_${new Date().toISOString().slice(0,10)}.xlsx`);
   };
 
   const exportarPDF = () => {
@@ -390,7 +390,7 @@ export const UsuariosView: React.FC = () => {
       headStyles: { fillColor: [214, 83, 145], textColor: 255, fontStyle: 'bold' },
       alternateRowStyles: { fillColor: [252, 242, 248] },
     });
-    doc.save(`usuarios_selenne_${new Date().toISOString().slice(0,10)}.pdf`);
+    doc.save(`usuarios_district_${new Date().toISOString().slice(0,10)}.pdf`);
   };
 
   if (loading) return (
